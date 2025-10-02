@@ -1,0 +1,58 @@
+#root { max-width: 1200px; margin: 0 auto; padding: 24px; }
+.container { display: grid; gap: var(--space-6); }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+.col { display: grid; gap: var(--space-4); align-content: start; }
+textarea { width: 100%; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace; min-height: 120px; }
+input { width: 100%; }
+.panel { padding: var(--space-6); border-radius: var(--radius); background: linear-gradient(180deg, var(--panel-elev), var(--panel)); border: 1px solid var(--border); box-shadow: var(--shadow-md); }
+.panel h2 { margin: 0 0 6px; font-size: 18px; font-weight: 800; }
+.panel .description { margin: 0 0 var(--space-4); color: var(--muted); font-size: 13px; }
+.prompt-row { display: grid; grid-template-columns: 1fr 2fr; gap: var(--space-3); }
+.toolbar { display: flex; gap: var(--space-3); align-items: center; flex-wrap: wrap; }
+
+.actions { display: flex; gap: var(--space-3); align-items: center; }
+.spacer { flex: 1; }
+
+.table-wrapper { overflow: auto; max-height: 60vh; border-radius: var(--radius); border: 1px solid var(--border); }
+table { width: 100%; border-collapse: collapse; }
+th, td { padding: 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+thead th { position: sticky; top: 0; background: var(--panel-elev); border-bottom: 1px solid var(--border); text-align: left; font-size: 12px; letter-spacing: 0.3px; color: var(--muted); text-transform: uppercase; }
+tbody tr:hover { background: rgba(124,156,255,0.05); }
+.cell-output { white-space: pre-wrap; }
+.cell-metrics { margin-top: 4px; color: var(--muted); }
+
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter;
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+.card {
+  padding: 2em;
+}
+
+.read-the-docs {
+  color: #888;
+}
