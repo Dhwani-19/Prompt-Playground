@@ -41,7 +41,7 @@ Or run in the Supabase SQL editor using the contents of `supabase/schema.sql`.
 ```
 cd eval_service
 python3 -m venv .venv
-source .venv/bin/activate
+source .venv/bin/activate or source ../.venv-eval/bin/activate
 pip install -r requirements.txt
 uvicorn main:app --host 127.0.0.1 --port 8000 --reload
 ```

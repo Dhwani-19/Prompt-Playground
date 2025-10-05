@@ -27,7 +27,7 @@ async function callEvalService(payload) {
 
 router.post('/eval', async (req, res) => {
   try {
-    const { inputs, prompts, model = 'gpt-4o', temperature = 0.2, maxTokens = 512, groundTruths = null, runName = null } = req.body || {};
+    const { inputs, prompts, model = 'gpt-4o', temperature = 0.2, maxTokens = 512, groundTruths = null, runName = null, trulens = null } = req.body || {};
 
     if (!Array.isArray(inputs) || inputs.length === 0) {
       return res.status(400).json({ error: 'inputs must be a non-empty array of strings' });
@@ -80,7 +80,8 @@ router.post('/eval', async (req, res) => {
       inputs,
       prompts,
       outputs: outputsMatrix,
-      ground_truths: Array.isArray(groundTruths) ? groundTruths : null
+      ground_truths: Array.isArray(groundTruths) ? groundTruths : null,
+      trulens: trulens && typeof trulens === 'object' ? trulens : undefined
     };
 
     const evalResults = await callEvalService(evalPayload);

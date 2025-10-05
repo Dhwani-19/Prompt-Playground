@@ -13,6 +13,7 @@ export default function App() {
   const [isLoading, setIsLoading] = useState(false);
   const [result, setResult] = useState(null);
   const [groundTruthsText, setGroundTruthsText] = useState('');
+  const [trulensEnabled, setTrulensEnabled] = useState(false);
 
   const inputList = useMemo(() => inputs.split('\n').map(s => s.trim()).filter(Boolean), [inputs]);
   const groundTruthList = useMemo(() => {
@@ -36,7 +37,8 @@ export default function App() {
           prompts,
           model,
           // Only send groundTruths if any non-null provided; backend treats null/omitted the same
-          groundTruths: groundTruthList.some(v => v !== null) ? groundTruthList : null
+          groundTruths: groundTruthList.some(v => v !== null) ? groundTruthList : null,
+          ...(trulensEnabled ? { trulens: { enabled: true, metrics: ['relevance'] } } : {})
         })
       });
       const data = await res.json();
@@ -77,6 +79,19 @@ export default function App() {
             <div className="stack-sm">
               <label>Model</label>
               <input value={model} onChange={(e) => setModel(e.target.value)} />
+            </div>
+            <div className="stack-sm">
+              <label>TruLens</label>
+              <div>
+                <label>
+                  <input
+                    type="checkbox"
+                    checked={trulensEnabled}
+                    onChange={(e) => setTrulensEnabled(e.target.checked)}
+                  />{' '}
+                  Enable TruLens relevance (requires eval service OPENAI key)
+                </label>
+              </div>
             </div>
             <div className="stack-sm">
               <label>Ground truths (optional, one per input line; leave blank for none)</label>
@@ -161,6 +176,9 @@ export default function App() {
                               {result.metrics[i][j].bleu_to_truth != null && (
                                 <> · BLEU: {result.metrics[i][j].bleu_to_truth.toFixed(1)}</>
                               )}
+                            {result.metrics[i][j].trulens_relevance != null && (
+                              <> · trl_rel: {result.metrics[i][j].trulens_relevance?.toFixed?.(2) ?? result.metrics[i][j].trulens_relevance}</>
+                            )}
                             </small>
                           </div>
                         )}
